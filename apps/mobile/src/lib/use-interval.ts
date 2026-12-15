@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export function useInterval<T extends () => unknown>(
-  callback: T,
-  ms: number | null,
-) {
+export function useInterval(callback: () => unknown, ms: number | null) {
   const ref = useRef(callback)
 
   useEffect(() => {

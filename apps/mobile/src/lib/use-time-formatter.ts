@@ -12,10 +12,9 @@ export function useTimeFormatter(
           .join()
       : '')
 
-  if (formatterCache.has(cacheKey)) {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    return formatterCache.get(cacheKey)
+  const cached = formatterCache.get(cacheKey)
+  if (cached) {
+    return cached
   }
 
   const formatter = new Intl.RelativeTimeFormat(locale, options)

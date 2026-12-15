@@ -1,5 +1,5 @@
-import { LegendList } from '@legendapp/list'
-import type { LegendListRef } from '@legendapp/list'
+import type { LegendListRef } from '@legendapp/list/react-native'
+import { LegendList } from '@legendapp/list/react-native'
 import { useNavigation, useScrollToTop } from '@react-navigation/native'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import { Image } from 'expo-image'
@@ -94,7 +94,8 @@ function List() {
       renderItem={({ item, index }) => (
         <Card post={item} featured={index === 0} />
       )}
-      getEstimatedItemSize={(index) => (index === 0 ? 440 : 110)}
+      getItemType={(_, index) => (index === 0 ? 'featured' : 'post')}
+      estimatedItemSize={110}
       ItemSeparatorComponent={Separator}
       ListFooterComponent={
         isFetchingNextPage ? (

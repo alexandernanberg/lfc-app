@@ -60,7 +60,12 @@ export function loadEnv(
     onValidationError: (issues) => {
       const detail = issues
         .map((issue) => {
-          const key = issue.path?.join('.') ?? '(unknown)'
+          const key =
+            issue.path
+              ?.map((segment) =>
+                String(typeof segment === 'object' ? segment.key : segment),
+              )
+              .join('.') ?? '(unknown)'
           return `${key}: ${issue.message}`
         })
         .join('; ')

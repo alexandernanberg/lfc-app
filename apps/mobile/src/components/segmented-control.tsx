@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react'
 import { useEffect, useState } from 'react'
+import type { PressableInstance } from 'react-native'
 import { Pressable, StyleSheet, useColorScheme, View } from 'react-native'
 import Animated, {
   useAnimatedStyle,
@@ -94,7 +95,7 @@ interface SegmentProps {
   active?: boolean
   disabled?: boolean
   onPress: () => void
-  ref?: Ref<View>
+  ref?: Ref<PressableInstance>
 }
 
 function Segment({ children, active, disabled, ref, ...props }: SegmentProps) {

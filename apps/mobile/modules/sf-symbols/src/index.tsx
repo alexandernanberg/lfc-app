@@ -1,4 +1,4 @@
-import { requireNativeViewManager } from 'expo-modules-core'
+import { requireNativeView } from 'expo'
 import type { ColorValue, ViewStyle } from 'react-native'
 import { processColor } from 'react-native'
 import type { SFSymbol as SFSymbolName } from 'sf-symbols-typescript'
@@ -36,7 +36,7 @@ const NativeView: React.ComponentType<
   Omit<SFSymbolProps, 'colors'> & {
     colors: ReturnType<typeof processColor>[]
   }
-> = requireNativeViewManager('SFSymbols')
+> = requireNativeView('SFSymbols')
 
 export default function SFSymbol({
   size,

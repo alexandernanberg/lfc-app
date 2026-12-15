@@ -1,5 +1,5 @@
-import type { LegendListRef } from '@legendapp/list'
-import { LegendList } from '@legendapp/list'
+import type { LegendListRef } from '@legendapp/list/react-native'
+import { LegendList } from '@legendapp/list/react-native'
 import { useNavigation, useScrollToTop } from '@react-navigation/native'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { formatRelative } from 'date-fns'

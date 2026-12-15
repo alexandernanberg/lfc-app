@@ -5,7 +5,7 @@
   "main": "src/index.tsx",
   "types": "src/index.tsx",
   "peerDependencies": {
-    "expo-modules-core": "*",
+    "expo": "*",
     "react": "*",
     "react-native": "*",
     "sf-symbols-typescript": "*"
