@@ -6,7 +6,7 @@ import {
   useColorScheme,
   View,
 } from 'react-native'
-import WebView from 'react-native-webview'
+import { WebView } from 'react-native-webview'
 
 function TweetEmbed({ tweetId }: { tweetId: string }) {
   const colorScheme = useColorScheme()

@@ -1,8 +1,10 @@
 import { Hono } from 'hono'
 import { serve as serveInngest } from 'inngest/hono'
-import { loadEnv, type Env } from './env.js'
+import type { Env } from './env.js'
+import type { Store } from './store.js'
+import { loadEnv } from './env.js'
 import { createScheduledFunctions, inngest } from './inngest.js'
-import { createStore, type Store } from './store.js'
+import { createStore } from './store.js'
 
 /** Check that a string has the shape of an Expo push token. */
 function isExpoPushToken(value: unknown): value is string {

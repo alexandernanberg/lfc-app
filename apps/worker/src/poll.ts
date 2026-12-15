@@ -1,7 +1,9 @@
-import { fetchLatestPosts, type NewsPost } from '@lfc/api'
+import type { NewsPost } from '@lfc/api'
+import { fetchLatestPosts } from '@lfc/api'
 import type { Env } from './env.js'
+import type { ExpoPushMessage } from './push.js'
 import type { Store } from './store.js'
-import { sendPushNotifications, type ExpoPushMessage } from './push.js'
+import { sendPushNotifications } from './push.js'
 
 export interface PollResult {
   /** First-ever run: we recorded the current articles without notifying. */

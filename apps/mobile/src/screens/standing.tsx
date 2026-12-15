@@ -2,6 +2,7 @@ import { useScrollToTop } from '@react-navigation/native'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Image } from 'expo-image'
 import { useRef } from 'react'
+import type { ScrollViewInstance } from 'react-native'
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import type { Standing } from '~/api'
@@ -26,7 +27,7 @@ function Table() {
 
   const { data, isRefetching, refetch } = useSuspenseQuery(standingQuery)
 
-  const ref = useRef<ScrollView>(null)
+  const ref = useRef<ScrollViewInstance>(null)
   useScrollToTop(
     useRef({
       scrollToTop: () =>
@@ -46,7 +47,10 @@ function Table() {
         paddingBottom: insets.bottom + TAB_BAR_HEIGHT + 24,
       }}
       refreshControl={
-        <RefreshControl refreshing={isRefetching} onRefresh={refetch} />
+        <RefreshControl
+          refreshing={isRefetching}
+          onRefresh={() => void refetch()}
+        />
       }
     >
       <HeaderRow />

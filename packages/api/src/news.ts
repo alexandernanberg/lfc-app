@@ -70,11 +70,16 @@ function parsePost(input: unknown): NewsPost | null {
   }
 
   const newsId = input.NewsId
-  if (newsId == null) {
+  if (typeof newsId !== 'string' && typeof newsId !== 'number') {
     return null
   }
 
-  const publishedAt = new Date(String(input.CreatedDate ?? ''))
+  const createdDate = input.CreatedDate
+  const publishedAt = new Date(
+    typeof createdDate === 'string' || typeof createdDate === 'number'
+      ? createdDate
+      : '',
+  )
   if (Number.isNaN(publishedAt.getTime())) {
     return null
   }

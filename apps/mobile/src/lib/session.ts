@@ -1,4 +1,5 @@
 import type { Session } from '@lfc/api'
+// oxlint-disable-next-line import/default -- CommonJS module; the default import works via interop
 import CookieManager from '@react-native-cookies/cookies'
 import * as SecureStore from 'expo-secure-store'
 import { config } from '~/config'

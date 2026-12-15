@@ -21,9 +21,9 @@ import type {
   TRenderEngineConfig,
 } from 'react-native-render-html'
 import { defaultHTMLElementModels, RenderHTML } from 'react-native-render-html'
-import WebView from 'react-native-webview'
+import { WebView } from 'react-native-webview'
 import SFSymbol from 'sf-symbols'
-import type { Comment } from '~/api'
+import type { Comment as PostComment } from '~/api'
 import { likeComment } from '~/api'
 import { useAuth } from '~/components/auth-context'
 import { InstagramEmbed } from '~/components/instagram-embed'
@@ -81,6 +81,7 @@ function Content({ id }: { id: string }) {
 
   useEffect(() => {
     navigation.setOptions({
+      // oxlint-disable-next-line react/no-unstable-nested-components -- React Navigation render callback
       headerRight: () => <NewsfeedPostShareButton url={post?.url} />,
     })
   }, [post?.url, navigation])
@@ -230,9 +231,9 @@ const customHTMLElementModels = {
 // Recursively flip a comment's like state within the (nested) comment tree,
 // adjusting the like count to match. Used for optimistic updates.
 function toggleLike(
-  comments: Array<Comment>,
+  comments: Array<PostComment>,
   commentId: string,
-): Array<Comment> {
+): Array<PostComment> {
   return comments.map((comment) => {
     if (comment.id === commentId) {
       return {
@@ -253,7 +254,7 @@ function useLikeComment(postId: string) {
   const { queryKey } = postCommentsQuery(postId)
 
   return useMutation({
-    mutationFn: (comment: Comment) => {
+    mutationFn: (comment: PostComment) => {
       if (!session) {
         throw new Error('Not authenticated')
       }
@@ -265,8 +266,8 @@ function useLikeComment(postId: string) {
     },
     onMutate: async (comment) => {
       await queryClient.cancelQueries({ queryKey })
-      const previous = queryClient.getQueryData<Array<Comment>>(queryKey)
-      queryClient.setQueryData<Array<Comment>>(queryKey, (old) =>
+      const previous = queryClient.getQueryData<Array<PostComment>>(queryKey)
+      queryClient.setQueryData<Array<PostComment>>(queryKey, (old) =>
         old ? toggleLike(old, comment.id) : old,
       )
       return { previous }
@@ -321,8 +322,8 @@ function Comments({ postId }: CommentsProps) {
 }
 
 interface CommentProps {
-  comment: Comment
-  onToggleLike?: (comment: Comment) => void
+  comment: PostComment
+  onToggleLike?: (comment: PostComment) => void
   children?: ReactNode
 }
 

@@ -217,6 +217,6 @@ const navigationLightTheme = {
   },
 } satisfies NavigationTheme
 
-export function getNavigationTheme(colorScheme: ColorSchemeName) {
+export function getNavigationTheme(colorScheme: ColorSchemeName | null) {
   return colorScheme === 'dark' ? navigationDarkTheme : navigationLightTheme
 }

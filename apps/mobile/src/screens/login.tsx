@@ -35,17 +35,18 @@ export function LoginScreen() {
     setSubmitting(true)
     setError(null)
 
+    // No `finally`: the React Compiler can't compile try/finally yet.
     try {
       await signIn(username.trim(), password)
+      setSubmitting(false)
       navigation.goBack()
     } catch (err) {
+      setSubmitting(false)
       setError(
         err instanceof AuthError
           ? err.message
           : 'Något gick fel. Försök igen senare.',
       )
-    } finally {
-      setSubmitting(false)
     }
   }
 

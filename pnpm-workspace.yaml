@@ -1,6 +1,9 @@
 packages:
   - apps/*
   - packages/*
+# Metro needs real, hoisted node_modules inside the repo. pnpm 11+ ignores
+# non-auth settings in .npmrc, so this must live here.
+nodeLinker: hoisted
 allowBuilds:
   esbuild: true
   protobufjs: false

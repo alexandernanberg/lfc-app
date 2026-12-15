@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Linking, Pressable, StyleSheet, View } from 'react-native'
-import WebView from 'react-native-webview'
+import { WebView } from 'react-native-webview'
 
 function InstagramEmbed({ postId }: { postId: string }) {
   const [height, setHeight] = useState(0)
