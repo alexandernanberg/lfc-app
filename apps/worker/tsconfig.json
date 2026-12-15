@@ -14,7 +14,11 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["bun", "node"]
+    "types": ["bun", "node"],
+    // Explicit so the type roots resolve from this file, not the cwd. Vercel's
+    // TypeScript 7 build compiles via a temporary tsconfig in /tmp that extends
+    // this one, and the default lookup there finds no @types.
+    "typeRoots": ["./node_modules/@types", "../../node_modules/@types"]
   },
   "include": ["src"]
 }
